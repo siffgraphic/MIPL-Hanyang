@@ -4,6 +4,12 @@ export function LabFooter() {
       <div className="footerIdentity">
         <a className="brand" href="/" aria-label="MIPL home">
           MIPL
+          <img
+            className="brandLogo"
+            src="/hyu-logo-white.svg"
+            alt=""
+            aria-hidden="true"
+          />
         </a>
         <p>Metabolism &amp; Integrative Physiology Laboratory</p>
       </div>
