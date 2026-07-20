@@ -77,7 +77,12 @@ const graduateStudents: Member[] = [
     email: "seungbo5857@hanyang.ac.kr",
     contact: "010-9428-5857",
   },
-  { name: "Wu Gyeom Kim", role: "M.S. Student · 1st Semester" },
+  {
+    name: "Woo Gyeum Kim",
+    role: "M.S. Student · 1st Semester",
+    email: "ggyeum@hanyang.ac.kr",
+    contact: "010-8529-5605",
+  },
 ];
 
 const undergraduateResearchers: Member[] = [
