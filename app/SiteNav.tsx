@@ -1,0 +1,36 @@
+const links = [
+  ["Research", "/research"],
+  ["Approach", "/approach"],
+  ["Publications", "/publications"],
+  ["People", "/people"],
+];
+
+export function SiteNav({ active }: { active?: string }) {
+  return (
+    <nav className="nav siteNav" aria-label="Main navigation">
+      <a className="brand" href="/" aria-label="MIPL home">
+        MIPL
+        <img
+          className="brandLogo"
+          src="/hyu-logo-white.svg"
+          alt=""
+          aria-hidden="true"
+        />
+      </a>
+      <div className="navLinks">
+        {links.map(([label, href]) => (
+          <a
+            className={active === label.toLowerCase() ? "active" : ""}
+            href={href}
+            key={href}
+          >
+            {label}
+          </a>
+        ))}
+      </div>
+      <a className="navCta" href="mailto:hello@viridlab.org">
+        Contact <span>↗</span>
+      </a>
+    </nav>
+  );
+}

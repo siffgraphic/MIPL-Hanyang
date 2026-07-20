@@ -1,0 +1,33 @@
+MIPL — VISUAL DIRECTION
+
+Source status
+The referenced PPT attachment was not mounted in the current Codex workspace, so the original deck could not be directly sampled. This implementation translates the visual characteristics established in the preceding conversation: dark teal/green fields, restrained ivory typography, translucent cellular imagery, and generous editorial spacing.
+
+Color system
+- Near-black chlorophyll: #031410
+- Deep laboratory green: #061B17
+- Forest teal: #0B3027
+- Muted botanical accent: #8FAE76
+- Translucent cell mint: #B9E1C3
+- Warm scientific paper: #E8EADF
+- Editorial cream: #F1F0E8
+
+Typography
+- Display: Georgia / Times New Roman fallback, high-contrast editorial serif
+- Interface and scientific labels: Arial / Helvetica, uppercase with expanded tracking
+- Scale: oversized, tightly tracked headlines paired with compact annotations
+
+Image tone
+- Low-key illumination against deep green-black fields
+- Translucent, softly glowing cellular forms rather than literal stock photography
+- Desaturated mint and moss highlights with controlled bloom
+- Scientific figure labels used as subtle editorial details
+
+Graphic motifs
+- Circular membranes, orbit lines, organic asymmetry
+- Fine one-pixel rules and a restrained technical grid
+- Figure numbering and compact specimen captions
+- Alternation between dark immersive sections and warm paper-like editorial fields
+
+Page structure
+Hero → Premise → Research territories → Selected inquiry → People / Join → Footer
