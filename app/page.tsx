@@ -150,7 +150,7 @@ export default function Home() {
             minds. We welcome people who enjoy precise questions and unexpected
             answers.
           </p>
-          <a className="pill" href="mailto:hello@viridlab.org">
+          <a className="pill" href="mailto:happymiplab@gmail.com">
             Join the laboratory <span>↗</span>
           </a>
         </div>

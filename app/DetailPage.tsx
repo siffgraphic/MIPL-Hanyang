@@ -147,7 +147,7 @@ export function DetailPage({
           <br />
           when we look <em>closer.</em>
         </h2>
-        <a className="pill" href="mailto:hello@viridlab.org">
+        <a className="pill" href="mailto:happymiplab@gmail.com">
           Start a conversation <span>↗</span>
         </a>
       </section>

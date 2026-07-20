@@ -321,7 +321,7 @@ export default function PeoplePage() {
           <br />
           always <em>welcome.</em>
         </h2>
-        <a className="pill" href="mailto:hello@viridlab.org">
+        <a className="pill" href="mailto:happymiplab@gmail.com">
           Contact the laboratory <span>↗</span>
         </a>
       </section>

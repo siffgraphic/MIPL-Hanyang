@@ -29,7 +29,7 @@ export function LabFooter() {
       </div>
       <div className="footerNav">
         <a href="/">Home</a>
-        <a href="mailto:hello@viridlab.org">Email</a>
+        <a href="mailto:happymiplab@gmail.com">Email</a>
       </div>
       <small>© 2026 Metabolism &amp; Integrative Physiology Laboratory</small>
     </footer>

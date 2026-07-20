@@ -28,7 +28,7 @@ export function SiteNav({ active }: { active?: string }) {
           </a>
         ))}
       </div>
-      <a className="navCta" href="mailto:hello@viridlab.org">
+      <a className="navCta" href="mailto:happymiplab@gmail.com">
         Contact <span>↗</span>
       </a>
     </nav>
