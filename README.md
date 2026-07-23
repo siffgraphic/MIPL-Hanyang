@@ -61,9 +61,10 @@ Editable document types:
 - Site settings
 
 The People and Publications pages request published Sanity documents and
-revalidate them every 60 seconds. Until content has been entered in Sanity, the
-site automatically uses the existing checked-in content so the public website
-does not become empty.
+revalidate them every 60 seconds. Sanity documents override matching built-in
+records by member name or publication DOI. Records that have not been entered
+in Sanity continue using the checked-in content, so editors can migrate the
+existing site gradually without making other entries disappear.
 
 Publishing a document in Studio normally appears on the site within one minute;
 a Vercel redeployment is not required. Images for members, publications, and
