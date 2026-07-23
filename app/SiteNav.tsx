@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const links = [
   ["Research", "/research"],
   ["Approach", "/approach"],
@@ -8,7 +10,7 @@ const links = [
 export function SiteNav({ active }: { active?: string }) {
   return (
     <nav className="nav siteNav" aria-label="Main navigation">
-      <a className="brand" href="/" aria-label="MIPL home">
+      <Link className="brand" href="/" aria-label="MIPL home">
         MIPL
         <img
           className="brandLogo"
@@ -16,16 +18,16 @@ export function SiteNav({ active }: { active?: string }) {
           alt=""
           aria-hidden="true"
         />
-      </a>
+      </Link>
       <div className="navLinks">
         {links.map(([label, href]) => (
-          <a
+          <Link
             className={active === label.toLowerCase() ? "active" : ""}
             href={href}
             key={href}
           >
             {label}
-          </a>
+          </Link>
         ))}
       </div>
       <a className="navCta" href="mailto:happymiplab@gmail.com">

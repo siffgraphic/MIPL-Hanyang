@@ -1,8 +1,10 @@
+import Link from "next/link";
+
 export function LabFooter() {
   return (
     <footer className="detailFooter peopleFooter">
       <div className="footerIdentity">
-        <a className="brand" href="/" aria-label="MIPL home">
+        <Link className="brand" href="/" aria-label="MIPL home">
           MIPL
           <img
             className="brandLogo"
@@ -10,7 +12,7 @@ export function LabFooter() {
             alt=""
             aria-hidden="true"
           />
-        </a>
+        </Link>
         <p>Metabolism &amp; Integrative Physiology Laboratory</p>
       </div>
       <address>
@@ -34,7 +36,7 @@ export function LabFooter() {
         </a>
       </div>
       <div className="footerNav">
-        <a href="/">Home</a>
+        <Link href="/">Home</Link>
         <a href="mailto:happymiplab@gmail.com">Email</a>
       </div>
       <small>© 2026 Metabolism &amp; Integrative Physiology Laboratory</small>

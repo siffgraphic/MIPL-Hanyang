@@ -2,112 +2,8 @@ import { LabFooter } from "../LabFooter";
 import { ConversationNetwork } from "../ConversationNetwork";
 import { ScrollCue } from "../ScrollCue";
 import { SiteNav } from "../SiteNav";
-
-type Member = {
-  name: string;
-  role: string;
-  image?: string;
-  email?: string;
-  contact?: string;
-  research?: string;
-};
-
-const education = [
-  "B.S., Department of Life Science, Hanyang University, 2000",
-  "M.S., College of Medicine, Yonsei University, 2003",
-  "Ph.D., Boston University, 2012",
-];
-
-const appointments = [
-  "Postdoctoral Researcher, UC San Diego, 2013–2017",
-  "Assistant Project Scientist, UC San Diego, 2018–2020",
-  "Staff Research Associate, UC San Diego, 2021–2022",
-];
-
-const researchInterests = [
-  "Fatty Liver Diseases",
-  "Metabolism",
-  "Stress Response",
-];
-
-const selectedResearch = [
-  {
-    title:
-      "MASH as an emerging cause of hepatocellular carcinoma: current knowledge and future perspectives.",
-    meta: "Molecular Oncology · Corresponding Author · 2024",
-  },
-  {
-    title:
-      "PIDDosome-SCAP cross-talk controls fructose diet-dependent transition from simple steatosis to steatohepatitis.",
-    meta: "Cell Metabolism · First & Co-corresponding Author · 2022",
-  },
-  {
-    title: "From Liver Fat to Cancer: Perils of the Western Diet.",
-    meta: "Cancers · First Author · 2021",
-  },
-  {
-    title:
-      "ER Stress Drives Lipogenesis and Steatohepatitis via Caspase-2 Activation of S1P.",
-    meta: "Cell · First Author · 2018",
-  },
-  {
-    title:
-      "The first luminal loop confers insulin responsiveness to the glucose transporter 4.",
-    meta: "Molecular Biology of the Cell · First Author · 2012",
-  },
-];
-
-const courses = [
-  "Molecular Biology",
-  "Molecular Biology Techniques",
-  "Hormone and Diseases",
-];
-
-const graduateStudents: Member[] = [
-  {
-    name: "Woo Hyeok Yang",
-    role: "M.S. Student · 1st Semester",
-    email: "whwh7525@hanyang.ac.kr",
-    contact: "010-6546-7525",
-  },
-  {
-    name: "Seung Bo Choi",
-    role: "M.S. Student · 1st Semester",
-    image: "/seung-bo-choi.jpeg",
-    email: "seungbo5857@hanyang.ac.kr",
-    contact: "010-9428-5857",
-  },
-  {
-    name: "Woo Gyeum Kim",
-    role: "M.S. Student · 1st Semester",
-    email: "ggyeum@hanyang.ac.kr",
-    contact: "010-8529-5605",
-  },
-];
-
-const undergraduateResearchers: Member[] = [
-  {
-    name: "Kwan Woo Rhee",
-    role: "Undergraduate Researcher",
-    image: "/kwan-woo-rhee.jpg",
-    email: "smallpaul@hanyang.ac.kr",
-    contact: "010-4629-3194",
-  },
-  {
-    name: "Hyun Jin Lee",
-    role: "Undergraduate Researcher",
-    image: "/hyun-jin-lee.png",
-    email: "lhjluj@hanyang.ac.kr",
-    contact: "010-6436-1836",
-  },
-  {
-    name: "Dong Hyeok Lee",
-    role: "Undergraduate Researcher",
-    image: "/dong-hyeok-lee.jpg",
-    email: "dhl729@hanyang.ac.kr",
-    contact: "010-6239-7480",
-  },
-];
+import { getMembers } from "../../sanity/lib/queries";
+import type { Member } from "../../sanity/lib/types";
 
 function MemberCard({
   name,
@@ -157,41 +53,61 @@ function MemberCard({
   );
 }
 
-function ProfessorCard() {
+function ProfessorCard({ member }: { member: Member }) {
+  const education = member.education ?? [];
+  const appointments = member.appointments ?? [];
+  const researchInterests = member.researchInterests ?? [];
+  const courses = member.courses ?? [];
+  const selectedResearch = member.selectedResearch ?? [];
+
   return (
     <article className="professorCard">
       <aside className="professorAside">
-        <div className="memberPortrait professorPortrait hasPhoto">
-          <img
-            src="/juyoun-kim.jpg"
-            alt="Professor Ju Youn Kim"
-            width="210"
-            height="230"
-          />
+        <div
+          className={`memberPortrait professorPortrait${
+            member.image ? " hasPhoto" : ""
+          }`}
+        >
+          {member.image && (
+            <img
+              src={member.image}
+              alt={`Professor ${member.name}`}
+              width="210"
+              height="230"
+            />
+          )}
         </div>
       </aside>
 
       <div className="professorProfile">
-        <p className="memberRole">Professor · Principal Investigator</p>
-        <h3>Ju Youn Kim</h3>
+        <p className="memberRole">{member.role}</p>
+        <h3>{member.name}</h3>
 
         <dl className="professorContact">
           <div>
             <dt>Major</dt>
-            <dd>Molecular Medicine</dd>
+            <dd>{member.major ?? "To be updated"}</dd>
           </div>
           <div>
             <dt>Telephone</dt>
             <dd>
-              <a href="tel:+82314005517">+82 31-400-5517</a>
+              {member.contact ? (
+                <a href={`tel:${member.contact.replaceAll(/[\s-]/g, "")}`}>
+                  {member.contact}
+                </a>
+              ) : (
+                "To be updated"
+              )}
             </dd>
           </div>
           <div>
             <dt>Email</dt>
             <dd>
-              <a href="mailto:juyounkim@hanyang.ac.kr">
-                juyounkim@hanyang.ac.kr
-              </a>
+              {member.email ? (
+                <a href={`mailto:${member.email}`}>{member.email}</a>
+              ) : (
+                "To be updated"
+              )}
             </dd>
           </div>
         </dl>
@@ -253,7 +169,17 @@ function ProfessorCard() {
   );
 }
 
-export default function PeoplePage() {
+export default async function PeoplePage() {
+  const members = await getMembers();
+  const professor =
+    members.find((member) => member.category === "professor") ?? members[0];
+  const graduateStudents = members.filter(
+    (member) => member.category === "graduate",
+  );
+  const undergraduateResearchers = members.filter(
+    (member) => member.category === "undergraduate",
+  );
+
   return (
     <main className="peoplePage">
       <header className="peopleHero">
@@ -284,7 +210,7 @@ export default function PeoplePage() {
           <span>01 member</span>
         </header>
         <div className="memberList">
-          <ProfessorCard />
+          {professor && <ProfessorCard member={professor} />}
         </div>
       </section>
 
@@ -292,7 +218,7 @@ export default function PeoplePage() {
         <header>
           <p className="sectionMark">Graduate students</p>
           <h2>Graduate Researchers</h2>
-          <span>03 members</span>
+          <span>{String(graduateStudents.length).padStart(2, "0")} members</span>
         </header>
         <div className="memberList">
           {graduateStudents.map((member) => (
@@ -305,7 +231,9 @@ export default function PeoplePage() {
         <header>
           <p className="sectionMark">Undergraduate researchers</p>
           <h2>Undergraduate Researchers</h2>
-          <span>03 members</span>
+          <span>
+            {String(undergraduateResearchers.length).padStart(2, "0")} members
+          </span>
         </header>
         <div className="memberList">
           {undergraduateResearchers.map((member) => (

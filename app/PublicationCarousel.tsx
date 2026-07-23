@@ -6,48 +6,14 @@ import {
   useEffect,
   useRef,
 } from "react";
+import type { Publication } from "../sanity/lib/types";
 
-const papers = [
-  {
-    year: "2024",
-    journal: "Molecular Oncology",
-    shortTitle: "MASH & hepatocellular carcinoma",
-    image: "/publications/mash-2024.png",
-    doi: "10.1002/1878-0261.13685",
-  },
-  {
-    year: "2022",
-    journal: "Cell Metabolism",
-    shortTitle: "PIDDosome — SCAP cross-talk",
-    image: "/publications/piddosome-2022.png",
-    doi: "10.1016/j.cmet.2022.08.005",
-  },
-  {
-    year: "2021",
-    journal: "Cancers",
-    shortTitle: "From liver fat to cancer",
-    image: "/publications/western-diet-2021.png",
-    doi: "10.3390/cancers13051095",
-  },
-  {
-    year: "2018",
-    journal: "Cell",
-    shortTitle: "ER stress & steatohepatitis",
-    image: "/publications/er-stress-2018.png",
-    doi: "10.1016/j.cell.2018.08.020",
-  },
-  {
-    year: "2012",
-    journal: "Molecular Biology of the Cell",
-    shortTitle: "Insulin responsiveness of GLUT4",
-    image: "/publications/glut4-2012.png",
-    doi: "10.1091/mbc.E11-10-0839",
-  },
-];
-
-const step = 360 / papers.length;
-
-export function PublicationCarousel() {
+export function PublicationCarousel({
+  papers,
+}: {
+  papers: Publication[];
+}) {
+  const step = 360 / papers.length;
   const orbitRef = useRef<HTMLDivElement>(null);
   const rotationRef = useRef(-8);
   const pausedRef = useRef(false);
@@ -95,7 +61,7 @@ export function PublicationCarousel() {
     frame = requestAnimationFrame(render);
 
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [step]);
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     draggingRef.current = true;
@@ -152,12 +118,14 @@ export function PublicationCarousel() {
               draggable={false}
             >
               <span className="publicationCarouselFace publicationCarouselFront">
-                <img
-                  src={paper.image}
-                  alt=""
-                  draggable={false}
-                  aria-hidden="true"
-                />
+                {paper.image && (
+                  <img
+                    src={paper.image}
+                    alt=""
+                    draggable={false}
+                    aria-hidden="true"
+                  />
+                )}
                 <span className="publicationCarouselShade" aria-hidden="true" />
                 <span className="publicationCarouselMeta">
                   <strong>{paper.shortTitle}</strong>
