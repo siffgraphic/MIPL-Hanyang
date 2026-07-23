@@ -53,7 +53,22 @@ export async function getPublications(): Promise<Publication[]> {
       { next: { revalidate: 60 } },
     );
 
-    return publications.length ? publications : fallbackPublications;
+    const publishedByDoi = new Map(
+      publications.map((publication) => [publication.doi, publication]),
+    );
+    const fallbackDois = new Set(
+      fallbackPublications.map((publication) => publication.doi),
+    );
+
+    return [
+      ...fallbackPublications.map((fallback) => ({
+        ...fallback,
+        ...publishedByDoi.get(fallback.doi),
+      })),
+      ...publications.filter(
+        (publication) => !fallbackDois.has(publication.doi),
+      ),
+    ];
   } catch {
     return fallbackPublications;
   }
@@ -67,9 +82,24 @@ export async function getMembers(): Promise<Member[]> {
       { next: { revalidate: 60 } },
     );
 
-    return members.length ? members : fallbackMembers;
+    const normalizedName = (name: string) => name.trim().toLocaleLowerCase();
+    const publishedByName = new Map(
+      members.map((member) => [normalizedName(member.name), member]),
+    );
+    const fallbackNames = new Set(
+      fallbackMembers.map((member) => normalizedName(member.name)),
+    );
+
+    return [
+      ...fallbackMembers.map((fallback) => ({
+        ...fallback,
+        ...publishedByName.get(normalizedName(fallback.name)),
+      })),
+      ...members.filter(
+        (member) => !fallbackNames.has(normalizedName(member.name)),
+      ),
+    ];
   } catch {
     return fallbackMembers;
   }
 }
-
