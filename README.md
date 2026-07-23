@@ -1,98 +1,95 @@
-# vinext-starter
+# MIPL Hanyang University
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+Official website source for the Metabolism & Integrative Physiology Laboratory
+(MIPL), Hanyang University ERICA.
 
-## Prerequisites
+## Stack
 
-- Node.js `>=22.13.0`
+- Next.js 16
+- React 19
+- Sanity Content Lake and embedded Sanity Studio
+- Vercel
+- Node.js 22.13 or newer
+- pnpm 11.9
 
-## Quick Start
+## Local development
 
 ```bash
-npm install
-npm run dev
-npm run build
+pnpm install
+pnpm run dev
 ```
 
-This starter does not use `wrangler.jsonc`.
+Open:
 
-## Included Shape
+- Website: `http://localhost:3000`
+- Content Studio: `http://localhost:3000/studio`
 
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
+Production build:
 
-## Workspace Auth Headers
-
-OpenAI workspace sites can read the current user's email from
-`oai-authenticated-user-email`.
-
-SIWC-authenticated workspace sites may also receive
-`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
-`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
-`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
-
-Treat the full name as optional and fall back to email when it is absent:
-
-```tsx
-import { headers } from "next/headers";
-
-export default async function Home() {
-  const requestHeaders = await headers();
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
-
-  const displayName = fullName ?? email;
-  // ...
-}
+```bash
+pnpm run build:vercel
 ```
 
-## Optional Dispatch-Owned ChatGPT Sign-In
+## Environment variables
 
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
-optional or required ChatGPT sign-in:
+Copy `.env.example` to `.env.local`.
 
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
-  anonymous visitors through Sign in with ChatGPT.
-- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
-  browser links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in
-  or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because
-  they depend on per-request identity headers.
+```bash
+NEXT_PUBLIC_SANITY_PROJECT_ID=179cbrqy
+NEXT_PUBLIC_SANITY_DATASET=production
+NEXT_PUBLIC_SANITY_API_VERSION=2026-07-23
+```
 
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
-OAuth cookies, and identity header injection. Do not implement app routes for
-those reserved paths. Routes that do not import and call the helper remain
-anonymous-compatible.
+These values identify the public Sanity dataset and are safe to expose to the
+browser. Do not commit Sanity write tokens or other secrets.
 
-SIWC establishes identity only; it does not prove workspace membership. Use the
-Sites hosting platform's access policy controls for workspace-wide restrictions,
-or enforce explicit server-side membership or allowlist checks.
+## Sanity
 
-Use SIWC for account pages, user-specific dashboards, saved records, and write
-actions tied to the current ChatGPT user. Leave public content anonymous.
+- Project ID: `179cbrqy`
+- Dataset: `production`
+- Studio location: `/studio`
+- Studio config: `sanity.config.ts`
+- CLI config: `sanity.cli.ts`
+- Schemas: `sanity/schemaTypes/`
+- Client and queries: `sanity/lib/`
 
-## Useful Commands
+Editable document types:
 
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
-- `npm run db:generate`: generate Drizzle migrations after schema changes
+- Member
+- Publication
+- News
+- Site settings
 
-## Learn More
+The People and Publications pages request published Sanity documents and
+revalidate them every 60 seconds. Until content has been entered in Sanity, the
+site automatically uses the existing checked-in content so the public website
+does not become empty.
 
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+Publishing a document in Studio normally appears on the site within one minute;
+a Vercel redeployment is not required. Images for members, publications, and
+news can be uploaded directly in Studio.
+
+## Deployment
+
+The repository is connected to the Vercel project `mipl-hanyang`. Vercel uses:
+
+```text
+Install command: pnpm install --frozen-lockfile
+Build command: pnpm run build:vercel
+Framework: Next.js
+```
+
+Add the three public Sanity environment variables from `.env.example` to
+Vercel for Production, Preview, and Development.
+
+## Main project structure
+
+```text
+app/                 Next.js pages and components
+app/studio/          Embedded Sanity Studio route
+public/              Images, publication previews, logos, and favicon
+sanity/schemaTypes/  Content schemas
+sanity/lib/          Sanity client, queries, types, and fallback content
+sanity.config.ts     Studio configuration
+sanity.cli.ts        Sanity CLI configuration
+```

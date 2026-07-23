@@ -1,0 +1,185 @@
+import type { Member, Publication } from "./types";
+
+export const fallbackPublications: Publication[] = [
+  {
+    number: "2024/25",
+    year: "2024",
+    journal: "Molecular Oncology",
+    authorRole: "Corresponding Author · Online 2024",
+    title:
+      "MASH as an Emerging Cause of Hepatocellular Carcinoma: Current Knowledge and Future Perspectives",
+    shortTitle: "MASH & hepatocellular carcinoma",
+    copy:
+      "A current perspective on the growing contribution of metabolic dysfunction-associated steatohepatitis to hepatocellular carcinoma.",
+    doi: "10.1002/1878-0261.13685",
+    image: "/publications/mash-2024.png",
+    authors: ["Michael Karin", "Ju Youn Kim"],
+    labAuthor: { name: "Ju Youn Kim", publishedAs: "Ju Youn Kim" },
+  },
+  {
+    number: "2022",
+    year: "2022",
+    journal: "Cell Metabolism",
+    authorRole: "First & Co-corresponding Author",
+    title:
+      "PIDDosome - SCAP Cross-talk Controls Fructose Diet-dependent Transition from Simple Steatosis to Steatohepatitis",
+    shortTitle: "PIDDosome — SCAP cross-talk",
+    copy:
+      "Mechanistic insight into how fructose-responsive signaling promotes the transition from hepatic steatosis to steatohepatitis.",
+    doi: "10.1016/j.cmet.2022.08.005",
+    image: "/publications/piddosome-2022.png",
+    authors: [
+      "Ju Youn Kim",
+      "Lily Q. Wang",
+      "Valentina C. Sladky",
+      "Tae Gyu Oh",
+      "Junlai Liu",
+      "Kaitlyn Trinh",
+      "Felix Eichin",
+      "Michael Downes",
+      "Mojgan Hosseini",
+      "Etienne D. Jacotot",
+      "Ronald M. Evans",
+      "Andreas Villunger",
+      "Michael Karin",
+    ],
+    labAuthor: { name: "Ju Youn Kim", publishedAs: "Ju Youn Kim" },
+  },
+  {
+    number: "2021",
+    year: "2021",
+    journal: "Cancers",
+    authorRole: "First Author",
+    title: "From Liver Fat to Cancer: Perils of the Western Diet",
+    shortTitle: "From liver fat to cancer",
+    copy:
+      "A review of the metabolic and molecular pathways connecting Western dietary patterns, fatty liver disease, and liver cancer.",
+    doi: "10.3390/cancers13051095",
+    image: "/publications/western-diet-2021.png",
+    authors: ["Ju Youn Kim", "Feng He", "Michael Karin"],
+    labAuthor: { name: "Ju Youn Kim", publishedAs: "Ju Youn Kim" },
+  },
+  {
+    number: "2018",
+    year: "2018",
+    journal: "Cell",
+    authorRole: "First Author",
+    title:
+      "ER Stress Drives Lipogenesis and Steatohepatitis via Caspase-2 Activation of S1P",
+    shortTitle: "ER stress & steatohepatitis",
+    copy:
+      "Evidence that an ER stress–caspase-2 pathway activates S1P to drive hepatic lipogenesis and steatohepatitis.",
+    doi: "10.1016/j.cell.2018.08.020",
+    image: "/publications/er-stress-2018.png",
+    authors: [
+      "Ju Youn Kim",
+      "Ricard Garcia-Carbonell",
+      "Shinichiro Yamachika",
+      "Peng Zhao",
+      "Debanjan Dhar",
+      "Rohit Loomba",
+      "Randal J. Kaufman",
+      "Alan R. Saltiel",
+      "Michael Karin",
+    ],
+    labAuthor: { name: "Ju Youn Kim", publishedAs: "Ju Youn Kim" },
+  },
+  {
+    number: "2012",
+    year: "2012",
+    journal: "Molecular Biology of the Cell",
+    authorRole: "First Author",
+    title:
+      "The First Luminal Loop Confers Insulin Responsiveness to the Glucose Transporter 4",
+    shortTitle: "Insulin responsiveness of GLUT4",
+    copy:
+      "Identification of a GLUT4 luminal-loop determinant that contributes to the transporter’s insulin-responsive behavior.",
+    doi: "10.1091/mbc.E11-10-0839",
+    image: "/publications/glut4-2012.png",
+    authors: ["Ju Youn Kim", "Konstantin V. Kandror"],
+    labAuthor: { name: "Ju Youn Kim", publishedAs: "Ju Youn Kim" },
+  },
+];
+
+export const fallbackMembers: Member[] = [
+  {
+    name: "Ju Youn Kim",
+    role: "Professor · Principal Investigator",
+    category: "professor",
+    image: "/juyoun-kim.jpg",
+    email: "juyounkim@hanyang.ac.kr",
+    contact: "+82 31-400-5517",
+    major: "Molecular Medicine",
+    education: [
+      "B.S., Department of Life Science, Hanyang University, 2000",
+      "M.S., College of Medicine, Yonsei University, 2003",
+      "Ph.D., Boston University, 2012",
+    ],
+    appointments: [
+      "Postdoctoral Researcher, UC San Diego, 2013–2017",
+      "Assistant Project Scientist, UC San Diego, 2018–2020",
+      "Staff Research Associate, UC San Diego, 2021–2022",
+    ],
+    researchInterests: [
+      "Fatty Liver Diseases",
+      "Metabolism",
+      "Stress Response",
+    ],
+    courses: [
+      "Molecular Biology",
+      "Molecular Biology Techniques",
+      "Hormone and Diseases",
+    ],
+    selectedResearch: fallbackPublications.map((paper) => ({
+      title: `${paper.title}.`,
+      meta: `${paper.journal} · ${paper.authorRole.replace(" · Online 2024", "")} · ${paper.year}`,
+    })),
+  },
+  {
+    name: "Woo Hyeok Yang",
+    role: "M.S. Student · 1st Semester",
+    category: "graduate",
+    email: "whwh7525@hanyang.ac.kr",
+    contact: "010-6546-7525",
+  },
+  {
+    name: "Seung Bo Choi",
+    role: "M.S. Student · 1st Semester",
+    category: "graduate",
+    image: "/seung-bo-choi.jpeg",
+    email: "seungbo5857@hanyang.ac.kr",
+    contact: "010-9428-5857",
+  },
+  {
+    name: "Woo Gyeum Kim",
+    role: "M.S. Student · 1st Semester",
+    category: "graduate",
+    email: "ggyeum@hanyang.ac.kr",
+    contact: "010-8529-5605",
+  },
+  {
+    name: "Kwan Woo Rhee",
+    role: "Undergraduate Researcher",
+    category: "undergraduate",
+    image: "/kwan-woo-rhee.jpg",
+    email: "smallpaul@hanyang.ac.kr",
+    contact: "010-4629-3194",
+  },
+  {
+    name: "Hyun Jin Lee",
+    role: "Undergraduate Researcher",
+    category: "undergraduate",
+    image: "/hyun-jin-lee.png",
+    email: "lhjluj@hanyang.ac.kr",
+    contact: "010-6436-1836",
+  },
+  {
+    name: "Dong Hyeok Lee",
+    role: "Undergraduate Researcher",
+    category: "undergraduate",
+    image: "/dong-hyeok-lee.jpg",
+    email: "dhl729@hanyang.ac.kr",
+    contact: "010-6239-7480",
+  },
+];
+
